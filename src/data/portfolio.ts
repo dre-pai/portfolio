@@ -1,5 +1,13 @@
 export const EMAIL = "dre.afsh@gmail.com";
 
+export const GIVEN_NAME = "Andre Paiman";
+export const FAMILY_NAME = "Afsharnive";
+export const NAME = `${GIVEN_NAME} ${FAMILY_NAME}`;
+
+export const NAME_PRONUNCIATION = "ahn\u2011DRAY · PAY\u2011mahn · af\u2011SHAR\u2011neev";
+
+export const NAME_SPOKEN = "ahn dray, pay mahn, af shar neev";
+
 export const NAV = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },

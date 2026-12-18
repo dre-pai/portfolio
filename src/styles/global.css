@@ -153,12 +153,98 @@ button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
   background-size: 144px 144px;
 }
 
+h1 .name-end { white-space: nowrap; }
+
+h1 .pronounce {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.08em;
+  vertical-align: middle;
+}
+
+h1 .say {
+  margin-left: 0.35em;
+  color: var(--mute);
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.hero .pronounce .icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+}
+
+.hero .pronounce .icon:hover,
+.hero .pronounce .icon[aria-expanded="true"],
+.hero .pronounce .icon[aria-pressed="true"] {
+  background: var(--grey);
+}
+
+.hero .pronounce .icon::before,
+.hero .pronounce .icon::after {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hero .pronounce .icon::after {
+  content: attr(data-tip);
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.hero .pronounce .icon::before {
+  content: "";
+  bottom: calc(100% - 4px);
+  transform: translateX(-50%) translateY(4px);
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.hero .pronounce .icon:hover::before,
+.hero .pronounce .icon:focus-visible::before,
+.hero .pronounce .icon:hover::after,
+.hero .pronounce .icon:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .role {
   font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 700;
   font-stretch: 112%;
   color: var(--redink);
   margin: 14px 0 20px;
+}
+
+.role div + div {
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 0.72em;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
 }
 
 .hero p { font-size: 17.5px; }
@@ -557,6 +643,9 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid #111; outline-o
   .axis, .row, .xp { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .axis > span:first-child { display: none; }
   .stage { margin: 8px 22px 24px 0; }
-  nav .links a { padding: 10px 7px; }
+  nav .wrap { flex-wrap: wrap; row-gap: 2px; }
+  nav b { flex: 1 0 100%; font-size: 16px; }
+  nav .links { width: 100%; }
+  nav .links a { padding: 8px 10px 8px 0; }
   .contact .watermark { font-size: 128px; }
 }

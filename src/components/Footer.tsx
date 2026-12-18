@@ -1,7 +1,9 @@
+import { NAME } from "../data/portfolio";
+
 export function Footer() {
   return (
     <footer className="band footer">
-      <div className="wrap">Andre Afsharnive · Senior Frontend Engineer · Brooklyn, NY</div>
+      <div className="wrap">{NAME} · Senior Software Engineer, Frontend · Brooklyn, NY</div>
     </footer>
   );
 }

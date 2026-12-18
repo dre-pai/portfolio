@@ -2,7 +2,9 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { easeOut } from "../lib/motion";
+import { FAMILY_NAME, GIVEN_NAME } from "../data/portfolio";
 import { AgentWindow } from "./AgentWindow";
+import { Pronunciation } from "./Pronunciation";
 
 const list = {
   hidden: {},
@@ -32,9 +34,12 @@ export function Hero() {
       <div className="wrap">
         <motion.div style={{ y: copyY }}>
           <motion.div initial={still ? "show" : "hidden"} animate="show" variants={list}>
-            <motion.h1 variants={item}>Andre Afsharnive</motion.h1>
+            <motion.h1 variants={item}>
+              {GIVEN_NAME} <Pronunciation familyName={FAMILY_NAME} />
+            </motion.h1>
             <motion.div className="role" variants={item}>
-              Senior Frontend Engineer, Brooklyn NY
+              <div>Senior Software Engineer, Frontend</div>
+              <div>Brooklyn, NY</div>
             </motion.div>
             <motion.p variants={item}>
               I build production frontend systems that make complex software feel immediate: streaming chat and live

@@ -1,5 +1,5 @@
 import { motion, useScroll } from "motion/react";
-import { NAV } from "../data/portfolio";
+import { NAME, NAV } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 export function Nav() {
@@ -9,7 +9,7 @@ export function Nav() {
   return (
     <nav aria-label="Main">
       <div className="wrap">
-        <b>Andre Afsharnive</b>
+        <b>{NAME}</b>
         <div className="links">
           {NAV.map((item) => (
             <a key={item.id} href={`#${item.id}`} aria-current={current === item.id ? "true" : undefined}>
