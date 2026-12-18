@@ -1,4 +1,4 @@
-# Andre Afsharnive portfolio
+# Andre Paiman Afsharnive portfolio
 
 A React, Vite, and TypeScript portfolio with scroll-linked parallax. The contact form opens the visitor's email app with a pre-filled message, so it needs no backend.
 

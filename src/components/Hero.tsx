@@ -3,7 +3,6 @@ import { useRef } from "react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { easeOut } from "../lib/motion";
 import { FAMILY_NAME, GIVEN_NAME } from "../data/portfolio";
-import { AgentWindow } from "./AgentWindow";
 import { Pronunciation } from "./Pronunciation";
 
 const list = {
@@ -32,10 +31,14 @@ export function Hero() {
         <motion.div className="hero-grid" style={{ y: gridY }} />
       </div>
       <div className="wrap">
-        <motion.div style={{ y: copyY }}>
+        <motion.div className="hero-copy" style={{ y: copyY }}>
           <motion.div initial={still ? "show" : "hidden"} animate="show" variants={list}>
             <motion.h1 variants={item}>
-              {GIVEN_NAME} <Pronunciation familyName={FAMILY_NAME} />
+              <span className="rule" aria-hidden="true" />
+              <span className="name">
+                {GIVEN_NAME} <Pronunciation familyName={FAMILY_NAME} />
+              </span>
+              <span className="rule" aria-hidden="true" />
             </motion.h1>
             <motion.div className="role" variants={item}>
               <div>Senior Software Engineer, Frontend</div>
@@ -71,7 +74,6 @@ export function Hero() {
             </motion.div>
           </motion.div>
         </motion.div>
-        <AgentWindow progress={scrollYProgress} still={still} />
       </div>
     </header>
   );
