@@ -26,7 +26,7 @@ export function Hero() {
   const copyY = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [0, 48]);
 
   return (
-    <header className="band hero" ref={heroRef}>
+    <header className="band hero" id="top" ref={heroRef}>
       <div className="hero-field" aria-hidden="true">
         <motion.div className="hero-grid" style={{ y: gridY }} />
       </div>

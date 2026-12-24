@@ -9,7 +9,9 @@ export function Nav() {
   return (
     <nav aria-label="Main">
       <div className="wrap">
-        <b>{NAME}</b>
+        <a className="brand" href="#top">
+          {NAME}
+        </a>
         <div className="links">
           {NAV.map((item) => (
             <a key={item.id} href={`#${item.id}`} aria-current={current === item.id ? "true" : undefined}>
