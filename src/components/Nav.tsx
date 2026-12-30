@@ -1,6 +1,7 @@
 import { motion, useScroll } from "motion/react";
 import { NAME, NAV } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Nav() {
   const current = useActiveSection();
@@ -19,6 +20,7 @@ export function Nav() {
             </a>
           ))}
         </div>
+        <ThemeToggle />
       </div>
       <motion.div className="nav-progress" style={{ scaleX: scrollYProgress, originX: 0 }} aria-hidden="true" />
     </nav>

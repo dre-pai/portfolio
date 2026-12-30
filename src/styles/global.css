@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --bg: light-dark(#fff, #0e0e0e);
   --ink: light-dark(#0e0e0e, #f2f2f2);
   --mute: light-dark(#5c5c5c, #a3a3a3);
@@ -100,6 +100,23 @@ nav .links a:hover,
 nav .links a:focus-visible { background: var(--grey); }
 
 nav .links a[aria-current="true"] { color: var(--redink); }
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--grey); }
+
+.theme-toggle svg { width: 20px; height: 20px; }
 
 a:focus-visible,
 button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -567,7 +584,7 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid #111; outline-o
   .axis > span:first-child { display: none; }
   nav .wrap { flex-wrap: wrap; row-gap: 2px; }
   nav .brand { flex: 1 0 100%; font-size: 16px; }
-  nav .links { width: 100%; }
+  nav .links { flex: 1; min-width: 0; }
   nav .links a { padding: 8px 10px 8px 0; }
   .contact .watermark { font-size: 128px; }
 }
